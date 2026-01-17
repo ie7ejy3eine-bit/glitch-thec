@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glitch Tech - آخر الإصلاحات قبل وبعد</title>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a192f;
+            --secondary: #1e2d4e;
+            --accent: #00ffff;
+            --green: #25d366;
+            --text: #e0f7fa;
+            --card-bg: #16213e;
+        }
+        body { margin:0; font-family:'Cairo',sans-serif; background:var(--primary); color:var(--text); }
+        header { background:rgba(10,25,47,0.95); padding:1.5rem; text-align:center; position:fixed; top:0; left:0; width:100%; z-index:1000; backdrop-filter:blur(10px); transition: top 0.3s; }
+        nav a { color:var(--text); margin:0 1.5rem; text-decoration:none; font-weight:700; font-size:1.2rem; transition:0.3s; }
+        nav a:hover { color:var(--accent); }
+        .container { max-width:1400px; margin:auto; padding:120px 5% 60px; }
+        h1 { text-align:center; font-size:3.5rem; color:var(--accent); margin-bottom:3rem; }
+        .glitch { font-size:4rem; font-weight:900; color:var(--accent); position:relative; text-shadow:0 0 10px var(--accent); }
+        .glitch::before, .glitch::after { content:'Glitch Tech'; position:absolute; top:0; left:0; width:100%; height:100%; }
+        .glitch::before { animation:glitch1 2.5s infinite; clip-path:polygon(0 0,100% 0,100% 45%,0 45%); }
+        .glitch::after { animation:glitch2 2.5s infinite; clip-path:polygon(0 60%,100% 60%,100% 100%,0 100%); }
+        @keyframes glitch1 { 0%,100% { transform:translate(0); } 20% { transform:translate(-5px,5px); } 40% { transform:translate(5px,-5px); } 60% { transform:translate(-5px,5px); } }
+        @keyframes glitch2 { 0%,100% { transform:translate(0); } 30% { transform:translate(5px,-5px); } 50% { transform:translate(-5px,5px); } 70% { transform:translate(5px,5px); } }
+        .gallery-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(350px,1fr)); gap:3rem; }
+        .repair-card { background:var(--card-bg); border-radius:20px; overflow:hidden; box-shadow:0 15px 40px rgba(0,0,0,0.5); transition:0.5s; }
+        .repair-card:hover { transform:translateY(-15px); box-shadow:0 25px 60px rgba(0,255,255,0.3); }
+        .repair-title { padding:1.5rem; text-align:center; font-size:1.8rem; background:var(--secondary); color:var(--accent); }
+        .repair-image { width:100%; height:300px; object-fit:cover; transition:0.4s; }
+        .repair-card:hover .repair-image { transform:scale(1.1); }
+        .repair-desc { padding:1.5rem; text-align:center; font-size:1.3rem; }
+        .whatsapp-btn { position:fixed; bottom:30px; left:30px; background:var(--green); color:white; width:70px; height:70px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:40px; box-shadow:0 10px 30px rgba(0,0,0,0.6); z-index:1000; animation:pulse 2s infinite; }
+        @keyframes pulse { 0% { box-shadow:0 0 0 0 rgba(37,211,102,0.7); } 70% { box-shadow:0 0 0 20px rgba(37,211,102,0); } 100% { box-shadow:0 0 0 0 rgba(37,211,102,0); } }
+        #backToTop { position:fixed; bottom:30px; right:30px; background:var(--accent); color:#000; width:50px; height:50px; border-radius:50%; border:none; font-size:1.5rem; cursor:pointer; display:none; align-items:center; justify-content:center; box-shadow:0 0 20px rgba(0,255,255,0.5); z-index:1000; transition:0.3s; }
+        #backToTop:hover { transform:scale(1.1); box-shadow:0 0 30px var(--accent); }
+        footer { background:var(--secondary); padding:2rem; text-align:center; }
+        .transition-fade { transition:opacity 0.6s; }
+        .hidden { opacity:0; }
+    </style>
+</head>
+<body class="transition-fade">
+    <header>
+        <nav>
+            <a href="index.html">الرئيسية</a>
+            <a href="services.html">الخدمات</a>
+            <a href="gallery.html">الإصلاحات</a>
+            <a href="testimonials.html">الآراء</a>
+            <a href="contact.html">تواصل</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1 class="glitch">Glitch Tech</h1>
+        <h2 style="text-align:center; font-size:2.5rem; margin-bottom:4rem;">آخر الإصلاحات - قبل وبعد</h2>
+
+        <div class="gallery-grid">
+            <!-- 1. شاشة مكسورة 1 -->
+            <div class="repair-card" data-aos="zoom-in">
+                <div class="repair-title">إصلاح شاشة لابتوب مكسورة</div>
+                <img class="repair-image" src="https://moerepair.net/wp-content/uploads/2022/11/Moe-repair-laptop-screen-replacement.jpeg" alt="شاشة مكسورة قبل وبعد">
+                <div class="repair-desc">تم تغيير الشاشة بالكامل وإعادة الجهاز كالجديد!</div>
+            </div>
+
+            <!-- 2. شاشة مكسورة 2 -->
+            <div class="repair-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="repair-title">إصلاح شاشة متضررة</div>
+                <img class="repair-image" src="https://computerguypcsolutions.com/uploads/before-and-after-blog.jpg" alt="شاشة قبل وبعد">
+                <div class="repair-desc">شاشة متشققة → تم الإصلاح الكامل</div>
+            </div>
+
+            <!-- 3. فيروسات -->
+            <div class="repair-card" data-aos="zoom-in" data-aos-delay="400">
+                <div class="repair-title">إزالة فيروسات وبرامج ضارة</div>
+                <img class="repair-image" src="https://localcomputer.expert/wp-content/uploads/2024/05/virus-1024x531.webp" alt="فيروسات قبل وبعد">
+                <div class="repair-desc">جهاز مليان فيروسات → تم التنظيف الكامل والحماية</div>
+            </div>
+
+            <!-- 4. كيبورد -->
+            <div class="repair-card" data-aos="zoom-in" data-aos-delay="600">
+                <div class="repair-title">استبدال كيبورد مكسور</div>
+                <img class="repair-image" src="https://www.junyi.dev/posts/replace-keyboard/beforeafter.png" alt="كيبورد قبل وبعد">
+                <div class="repair-desc">كيبورد تالف → تم استبداله بكيبورد جديد</div>
+            </div>
+
+            <!-- 5. تنظيف غبار -->
+            <div class="repair-card" data-aos="zoom-in" data-aos-delay="800">
+                <div class="repair-title">تنظيف غبار داخلي</div>
+                <img class="repair-image" src="https://strapi.oeveo.com/uploads/banner_dirty_cpu_air_cleaner_51a98a0432.png" alt="غبار قبل وبعد">
+                <div class="repair-desc">غبار كثيف يسبب سخونة → تم التنظيف والصيانة</div>
+            </div>
+
+            <!-- 6. ترقية SSD -->
+            <div class="repair-card" data-aos="zoom-in" data-aos-delay="1000">
+                <div class="repair-title">ترقية هارد SSD</div>
+                <img class="repair-image" src="https://cdn.mos.cms.futurecdn.net/7TvD58GsSFizdkcvtuexc5.jpg" alt="SSD ترقية">
+                <div class="repair-desc">هارد قديم بطيء → ترقية SSD لسرعة فائقة</div>
+            </div>
+
+            <!-- 7. بطارية -->
+            <div class="repair-card" data-aos="zoom-in" data-aos-delay="1200">
+                <div class="repair-title">استبدال بطارية لابتوب</div>
+                <img class="repair-image" src="https://60a99bedadae98078522-a9b6cded92292ef3bace063619038eb1.ssl.cf2.rackcdn.com/images_laptop-batt-2.jpg" alt="بطارية قبل وبعد">
+                <div class="repair-desc">بطارية ضعيفة → تم استبدالها ببطارية جديدة</div>
+            </div>
+
+            <!-- 8. لوحة أم -->
+            <div class="repair-card" data-aos="zoom-in" data-aos-delay="1400">
+                <div class="repair-title">إصلاح لوحة أم</div>
+                <img class="repair-image" src="https://geeksonsite.com/wp-content/uploads/2025/08/person-reparing-a-computer-motherboard-scaled.jpg" alt="لوحة أم إصلاح">
+                <div class="repair-desc">لوحة أم معطلة → تم الإصلاح الاحترافي</div>
+            </div>
+
+            <!-- أضف المزيد هنا لو عايز، أو استبدل بصورك الحقيقية -->
+        </div>
+    </div>
+
+    <a href="https://wa.me/201066539480?text=مرحبا%20Glitch%20Tech%2C%20أريد%20استفسار%20عن%20إصلاح..." class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <button id="backToTop" title="العودة للأعلى"><i class="fas fa-arrow-up"></i></button>
+
+    <footer>
+        <p>&copy; 2025 Glitch Tech </p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000 });
+
+        let lastScrollTop = 0;
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > lastScrollTop) {
+                header.style.top = '-150px';
+            } else {
+                header.style.top = '0';
+            }
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        });
+
+        // Back to Top Logic
+        const backToTopBtn = document.getElementById("backToTop");
+        window.addEventListener('scroll', () => {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopBtn.style.display = "flex";
+            } else { backToTopBtn.style.display = "none"; }
+        });
+        backToTopBtn.addEventListener('click', () => { window.scrollTo({top: 0, behavior: 'smooth'}); });
+
+        document.querySelectorAll('a[href$=".html"]').forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                document.body.classList.add('hidden');
+                setTimeout(() => window.location = link.href, 600);
+            });
+        });
+    </script>
+</body>
+</html>

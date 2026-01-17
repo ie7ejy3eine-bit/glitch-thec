@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glitch Tech - لوحة التحكم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #0a192f; --secondary: #1e2d4e; --accent: #00ffff; --green: #25d366; --text: #e0f7fa; --card-bg: #16213e; }
+        body { margin:0; font-family:'Cairo',sans-serif; background:var(--primary); color:var(--text); }
+        header { background:rgba(10,25,47,0.95); padding:1.5rem; text-align:center; position:fixed; top:0; left:0; width:100%; z-index:1000; backdrop-filter:blur(10px); display:flex; justify-content:center; align-items:center; transition: top 0.3s; }
+        nav { display:flex; align-items:center; gap:2rem; }
+        nav a { color:var(--text); text-decoration:none; font-weight:700; font-size:1.2rem; transition:0.3s; }
+        nav a:hover { color:var(--accent); }
+        
+        .container { max-width:1000px; margin:auto; padding:120px 5% 60px; }
+        h1 { text-align:center; color:var(--accent); margin-bottom:2rem; }
+        
+        .dashboard-section { background:var(--card-bg); padding:2rem; border-radius:20px; margin-bottom:2rem; border:1px solid var(--accent); box-shadow:0 10px 30px rgba(0,0,0,0.3); }
+        .dashboard-section h3 { color:var(--accent); margin-bottom:1.5rem; border-bottom:1px solid #333; padding-bottom:1rem; }
+        
+        /* Admin Forms */
+        .admin-form input, .admin-form textarea { width:100%; padding:12px; margin:10px 0; background:#0a192f; border:1px solid #333; color:white; border-radius:8px; font-family:inherit; font-size:1rem; }
+        .admin-form input[type="file"] { padding: 10px; background: var(--secondary); cursor: pointer; }
+        .btn { background:var(--accent); color:#000; padding:10px 20px; border:none; border-radius:5px; cursor:pointer; font-weight:bold; font-size:1.1rem; transition:0.3s; }
+        .btn:hover { transform:scale(1.05); }
+        .btn-danger { background:#ff4444; color:white; margin-top:10px; }
+        
+        /* Reports */
+        .report-card { background:rgba(0,0,0,0.2); padding:1.5rem; margin-bottom:1rem; border-radius:10px; border-right:4px solid var(--green); }
+        .report-card img { max-width:100%; margin-top:10px; border-radius:5px; }
+        
+        #backToTop { position:fixed; bottom:30px; right:30px; background:var(--accent); color:#000; width:50px; height:50px; border-radius:50%; border:none; font-size:1.5rem; cursor:pointer; display:none; align-items:center; justify-content:center; box-shadow:0 0 20px rgba(0,255,255,0.5); z-index:1000; transition:0.3s; }
+        #backToTop:hover { transform:scale(1.1); box-shadow:0 0 30px var(--accent); }
+        .hidden { display:none; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">الرئيسية</a>
+            <a href="services.html">الخدمات</a>
+            <a href="gallery.html">الإصلاحات</a>
+            <a href="testimonials.html">الآراء</a>
+            <a href="contact.html">تواصل</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>لوحة التحكم</h1>
+
+        <!-- Admin Section -->
+        <div id="admin-section" class="dashboard-section hidden">
+            <h3>🛠 إدارة التقارير (أدمن)</h3>
+            <div class="admin-form">
+                <input type="text" id="report-username" placeholder="اسم العميل">
+                <textarea id="report-details" rows="4" placeholder="تفاصيل الصيانة..."></textarea>
+                <label style="display:block; margin-top:10px; color:#aaa;">صورة الجهاز (اختياري):</label>
+                <input type="file" id="report-img" accept="image/*">
+                <button onclick="addReport()" class="btn">نشر التقرير</button>
+            </div>
+            <div id="admin-preview" style="margin-top:20px;"></div>
+        </div>
+
+        <!-- User Section -->
+        <div id="user-section" class="dashboard-section hidden">
+            <h3>👤 تقارير جهازي</h3>
+            <div id="user-reports"></div>
+        </div>
+
+        <!-- Settings Section -->
+        <div class="dashboard-section">
+            <h3>⚙️ الإعدادات</h3>
+            <p>أهلاً بك، <span id="display-name" style="color:var(--accent); font-weight:bold;"></span></p>
+            <p>يمكنك من هنا إدارة حسابك أو تسجيل الخروج.</p>
+            <button onclick="logout()" class="btn btn-danger">تسجيل الخروج</button>
+        </div>
+    </div>
+
+    <button id="backToTop" title="العودة للأعلى"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+        // Auth Check
+        const role = localStorage.getItem('userRole');
+        const user = localStorage.getItem('userName');
+
+        if (!role || role === 'guest') {
+            window.location.href = 'login.html';
+        }
+
+        document.getElementById('display-name').textContent = user;
+
+        if (role === 'admin') {
+            document.getElementById('admin-section').classList.remove('hidden');
+            loadAdminPreview();
+        } else {
+            document.getElementById('user-section').classList.remove('hidden');
+            loadUserReports();
+        }
+
+        // Logic
+        function getReports() { return JSON.parse(localStorage.getItem('glitchRepairs') || '[]'); }
+
+        function addReport() {
+            const targetUser = document.getElementById('report-username').value.trim().toLowerCase();
+            const details = document.getElementById('report-details').value;
+            const imgInput = document.getElementById('report-img');
+
+            if(!targetUser || !details) { alert('البيانات ناقصة'); return; }
+
+            // دالة للحفظ بعد تجهيز الصورة (أو بدون صورة)
+            const saveToStorage = (imgData) => {
+                const reports = getReports();
+                reports.push({ user: targetUser, details, img: imgData, date: new Date().toISOString() });
+                localStorage.setItem('glitchRepairs', JSON.stringify(reports));
+                
+                alert('تم النشر بنجاح!');
+                loadAdminPreview();
+                // تفريغ الحقول
+                document.getElementById('report-username').value = '';
+                document.getElementById('report-details').value = '';
+                imgInput.value = ''; 
+            };
+
+            if (imgInput.files && imgInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // e.target.result يحتوي على الصورة بصيغة Base64
+                    saveToStorage(e.target.result);
+                };
+                reader.readAsDataURL(imgInput.files[0]);
+            } else {
+                saveToStorage(""); // حفظ بدون صورة
+            }
+        }
+
+        function deleteReport(index) {
+            if(confirm('هل أنت متأكد من حذف هذا التقرير؟')) {
+                const reports = getReports();
+                reports.splice(index, 1);
+                localStorage.setItem('glitchRepairs', JSON.stringify(reports));
+                loadAdminPreview();
+            }
+        }
+
+        function loadAdminPreview() {
+            const list = document.getElementById('admin-preview');
+            const reports = getReports();
+            list.innerHTML = '<h4>آخر التقارير:</h4>';
+            reports.map((r, i) => ({...r, originalIndex: i})).slice(-5).reverse().forEach(r => {
+                list.innerHTML += `
+                    <div class="report-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <small>${r.user}</small>
+                            <button onclick="deleteReport(${r.originalIndex})" style="background:#ff4444; color:white; border:none; padding:4px 10px; border-radius:5px; cursor:pointer; font-size:0.9rem;">حذف</button>
+                        </div>
+                        <p>${r.details}</p>
+                    </div>`;
+            });
+        }
+
+        function loadUserReports() {
+            const list = document.getElementById('user-reports');
+            const reports = getReports();
+            const myReports = reports.filter(r => r.user === user.toLowerCase());
+
+            if(myReports.length === 0) {
+                list.innerHTML = '<p>لا توجد تقارير حالياً.</p>';
+            } else {
+                list.innerHTML = '';
+                myReports.forEach(r => {
+                    list.innerHTML += `
+                        <div class="report-card">
+                            <h4>${new Date(r.date).toLocaleDateString('ar-EG')}</h4>
+                            <p>${r.details}</p>
+                            ${r.img ? `<img src="${r.img}">` : ''}
+                        </div>
+                    `;
+                });
+            }
+        }
+
+        function logout() {
+            if(confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                localStorage.removeItem('userRole');
+                localStorage.removeItem('userName');
+                window.location.href = 'index.html';
+            }
+        }
+
+        let lastScrollTop = 0;
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > lastScrollTop) {
+                header.style.top = '-150px';
+            } else {
+                header.style.top = '0';
+            }
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        });
+
+        // Back to Top Logic
+        const backToTopBtn = document.getElementById("backToTop");
+        window.addEventListener('scroll', () => {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopBtn.style.display = "flex";
+            } else { backToTopBtn.style.display = "none"; }
+        });
+        backToTopBtn.addEventListener('click', () => { window.scrollTo({top: 0, behavior: 'smooth'}); });
+    </script>
+</body>
+</html>

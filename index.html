@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glitch Tech - صيانة كمبيوتر ولابتوب</title>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a192f;
+            --secondary: #1e2d4e;
+            --accent: #00ffff;
+            --green: #25d366;
+            --text: #e0f7fa;
+            --card-bg: #16213e;
+        }
+        body { margin:0; font-family:'Cairo',sans-serif; background:var(--primary); color:var(--text); scroll-behavior:smooth; }
+        header { background:rgba(10,25,47,0.95); padding:1.5rem; text-align:center; position:fixed; top:0; left:0; width:100%; z-index:1000; backdrop-filter:blur(10px); box-shadow:0 4px 20px rgba(0,255,255,0.1); display:flex; justify-content:center; align-items:center; transition: top 0.3s; }
+        nav { display:flex; align-items:center; gap:2rem; }
+        nav a { color:var(--text); text-decoration:none; font-weight:700; font-size:1.2rem; transition:0.3s; position:relative; }
+        nav a:hover { color:var(--accent); }
+        nav a::after { content:''; position:absolute; bottom:-8px; left:50%; width:0; height:3px; background:var(--accent); transition:0.4s; }
+        nav a:hover::after { width:70%; left:15%; box-shadow:0 0 10px var(--accent); }
+        .login-btn { background:var(--accent); color:#000; padding:0.8rem 1.8rem; border-radius:50px; text-decoration:none; font-weight:bold; font-size:1.1rem; box-shadow:0 0 15px rgba(0,255,255,0.5); transition:0.4s; }
+        .login-btn:hover { transform:scale(1.1); box-shadow:0 0 25px rgba(0,255,255,0.8); }
+        .login-notice { background:rgba(0,255,255,0.1); padding:1rem; border-radius:15px; text-align:center; margin:120px 5% 2rem; font-size:1.3rem; border:1px solid var(--accent); }
+
+        .hero { background:linear-gradient(rgba(10,25,47,0.8),rgba(10,25,47,0.8)), url('https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&auto=format&fit=crop&q=80'); background-size:cover; background-position:center; height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; }
+        .glitch { font-size:4.5rem; font-weight:900; color:var(--accent); position:relative; text-shadow:0 0 15px var(--accent); }
+        .glitch::before, .glitch::after { content:'Glitch Tech'; position:absolute; top:0; left:0; width:100%; height:100%; }
+        .glitch::before { animation:glitch1 2.5s infinite; clip-path:polygon(0 0,100% 0,100% 45%,0 45%); }
+        .glitch::after { animation:glitch2 2.5s infinite; clip-path:polygon(0 60%,100% 60%,100% 100%,0 100%); }
+        @keyframes glitch1 { 0%,100% { transform:translate(0); } 20% { transform:translate(-5px,5px); } 40% { transform:translate(5px,-5px); } 60% { transform:translate(-5px,5px); } }
+        @keyframes glitch2 { 0%,100% { transform:translate(0); } 30% { transform:translate(5px,-5px); } 50% { transform:translate(-5px,5px); } 70% { transform:translate(5px,5px); } }
+
+        .btn { background:var(--accent); color:#000; padding:1.3rem 3rem; border-radius:50px; font-size:1.4rem; text-decoration:none; display:inline-block; margin-top:2rem; box-shadow:0 0 20px rgba(0,255,255,0.5); transition:0.4s; position:relative; overflow:hidden; }
+        .btn:hover { transform:scale(1.1); box-shadow:0 0 40px rgba(0,255,255,0.8); }
+        .btn::before { content:''; position:absolute; top:50%; left:50%; width:0; height:0; background:rgba(255,255,255,0.4); border-radius:50%; transform:translate(-50%,-50%); transition:width 0.6s, height 0.6s; }
+        .btn:active::before { width:300px; height:300px; }
+
+        .features, .recent-repairs { padding:120px 5%; }
+        .features { background:var(--secondary); }
+        h2 { text-align:center; font-size:3rem; color:var(--accent); margin-bottom:4rem; position:relative; }
+        h2::after { content:''; position:absolute; bottom:-15px; left:50%; width:120px; height:4px; background:var(--accent); transform:translateX(-50%); box-shadow:0 0 15px var(--accent); border-radius:2px; }
+
+        .features-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:3rem; max-width:1400px; margin:auto; }
+        .feature-card { background:var(--card-bg); padding:3rem; border-radius:20px; text-align:center; transition:0.6s; box-shadow:0 10px 30px rgba(0,0,0,0.4); }
+        .feature-card:hover { transform:translateY(-20px) scale(1.05); box-shadow:0 25px 60px rgba(0,255,255,0.4); }
+        .feature-card i { font-size:4.5rem; color:var(--accent); margin-bottom:1.5rem; transition:0.4s; }
+        .feature-card:hover i { transform:rotate(15deg) scale(1.2); }
+
+        .recent-repairs-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:2.5rem; max-width:1400px; margin:auto; }
+        .repair-preview { background:var(--card-bg); border-radius:20px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.4); transition:0.6s; }
+        .repair-preview:hover { transform:translateY(-15px) scale(1.03); box-shadow:0 25px 60px rgba(0,255,255,0.3); }
+        .repair-preview img { width:100%; height:250px; object-fit:cover; transition:0.4s; }
+        .repair-preview:hover img { transform:scale(1.1); }
+        .repair-info { padding:1.5rem; text-align:center; }
+        .repair-info p { font-size:1.3rem; color:var(--text); margin:0 0 1rem 0; }
+        .repair-preview .btn { padding:1rem 2.5rem; font-size:1.2rem; }
+
+        .view-more { text-align:center; margin-top:4rem; }
+        .view-more a { background:var(--accent); color:#000; padding:1rem 3rem; border-radius:50px; text-decoration:none; font-size:1.4rem; box-shadow:0 0 20px rgba(0,255,255,0.5); transition:0.4s; display:inline-block; }
+        .view-more a:hover { transform:scale(1.1); }
+
+        .whatsapp-btn { position:fixed; bottom:30px; left:30px; background:var(--green); color:white; width:70px; height:70px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:40px; box-shadow:0 10px 30px rgba(0,0,0,0.6); z-index:1000; animation:pulse 2s infinite; transition:0.4s; }
+        .whatsapp-btn:hover { transform:scale(1.2) rotate(10deg); }
+        @keyframes pulse { 0% { box-shadow:0 0 0 0 rgba(37,211,102,0.7); } 70% { box-shadow:0 0 0 20px rgba(37,211,102,0); } 100% { box-shadow:0 0 0 0 rgba(37,211,102,0); } }
+
+        .scroll-indicator { position:fixed; top:0; left:0; height:4px; background:var(--accent); z-index:1001; width:0; transition:width 0.2s; box-shadow:0 0 10px var(--accent); }
+
+        footer { background:var(--secondary); padding:2rem; text-align:center; }
+        .transition-fade { transition:opacity 0.6s; }
+        .hidden { opacity:0; }
+
+        /* Tour / Floating Messages Styles */
+        .tour-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9998; display: none; }
+        .tour-box { position: absolute; background: white; color: #000; padding: 20px; border-radius: 10px; width: 300px; z-index: 9999; box-shadow: 0 0 20px var(--accent); animation: popIn 0.3s ease; }
+        .tour-box::after { content: ''; position: absolute; border: 10px solid transparent; }
+        .tour-box h4 { margin-top: 0; color: var(--primary); }
+        .tour-box button { background: var(--primary); color: white; border: none; padding: 5px 15px; margin-top: 10px; cursor: pointer; border-radius: 5px; }
+        #backToTop { position:fixed; bottom:30px; right:30px; background:var(--accent); color:#000; width:50px; height:50px; border-radius:50%; border:none; font-size:1.5rem; cursor:pointer; display:none; align-items:center; justify-content:center; box-shadow:0 0 20px rgba(0,255,255,0.5); z-index:1000; transition:0.3s; }
+        #backToTop:hover { transform:scale(1.1); box-shadow:0 0 30px var(--accent); }
+        @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body class="transition-fade">
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+
+    <header>
+        <nav>
+            <a href="index.html">الرئيسية</a>
+            <a href="services.html">الخدمات</a>
+            <a href="gallery.html">الإصلاحات</a>
+            <a href="testimonials.html">الآراء</a>
+            <a href="contact.html">تواصل</a>
+            <a href="login.html" class="login-btn">تسجيل الدخول</a>
+        </nav>
+    </header>
+
+    <!-- إشعار جذاب للتسجيل -->
+    <div class="login-notice" id="loginNotice">
+        <strong>🔥 سجل الدخول الآن واكسب ميزات حصرية مثل إضافة تعليقات ومتابعة طلباتك!</strong>
+        <a href="login.html" style="color:var(--accent); text-decoration:underline; margin-right:1rem;">تسجيل الدخول هنا</a>
+    </div>
+
+    <section class="hero" data-aos="fade-down">
+        <div>
+            <h1 class="glitch">Glitch Tech</h1>
+            <p style="font-size:1.8rem; margin:2rem 0;">صيانة كمبيوتر ولابتوب احترافية<br>برج العرب الجديدة</p>
+            <a href="contact.html" class="btn">احجز موعد الآن</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2 data-aos="fade-up">لماذا تختار Glitch Tech؟</h2>
+        <div class="features-grid">
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-tools"></i>
+                <h3>إصلاح احترافي</h3>
+                <p>فريق متخصص مع خبرة سنين</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                <i class="fas fa-shield-alt"></i>
+                <h3>ضمان على الشغل</h3>
+                <p>ضمان كامل يصل لـ 3 شهور</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+                <i class="fas fa-bolt"></i>
+                <h3>سرعة في التنفيذ</h3>
+                <p>معظم الإصلاحات في نفس اليوم</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="700">
+                <i class="fas fa-dollar-sign"></i>
+                <h3>أسعار منافسة</h3>
+                <p>أفضل سعر مع جودة عالية</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="recent-repairs">
+        <h2 data-aos="fade-up">آخر الإصلاحات - لمحة سريعة</h2>
+        <div class="recent-repairs-grid">
+            <div class="repair-preview" data-aos="zoom-in">
+                <img src="https://www.discdepotdundee.co.uk/files/2014/07/cracked-laptop-display-repair-dd-dundee-1600px.jpg" alt="شاشة مكسورة">
+                <div class="repair-info">
+                    <p>شاشة مكسورة → تم تغييرها كالجديد!</p>
+                    <a href="https://wa.me/201066539480?text=مرحبا%20Glitch%20Tech%2C%20أريد%20حجز%20إصلاح%20شاشة" class="btn">احجز الآن</a>
+                </div>
+            </div>
+            <div class="repair-preview" data-aos="zoom-in" data-aos-delay="200">
+                <img src="https://computerguypcsolutions.com/uploads/before-and-after-blog.jpg" alt="شاشة متضررة">
+                <div class="repair-info">
+                    <p>شاشة متضررة → إصلاح كامل</p>
+                    <a href="https://wa.me/201066539480?text=مرحبا%20Glitch%20Tech%2C%20أريد%20حجز%20إصلاح%20شاشة" class="btn">احجز الآن</a>
+                </div>
+            </div>
+            <div class="repair-preview" data-aos="zoom-in" data-aos-delay="400">
+                <img src="https://localcomputer.expert/wp-content/uploads/2024/05/virus-1024x531.webp" alt="فيروسات">
+                <div class="repair-info">
+                    <p>فيروسات → تم الإزالة الكاملة</p>
+                    <a href="https://wa.me/201066539480?text=مرحبا%20Glitch%20Tech%2C%20أريد%20حجز%20إزالة%20فيروسات" class="btn">احجز الآن</a>
+                </div>
+            </div>
+            <div class="repair-preview" data-aos="zoom-in" data-aos-delay="600">
+                <img src="https://cdn.mos.cms.futurecdn.net/7TvD58GsSFizdkcvtuexc5.jpg" alt="ترقية SSD">
+                <div class="repair-info">
+                    <p>ترقية SSD → سرعة فائقة</p>
+                    <a href="https://wa.me/201066539480?text=مرحبا%20Glitch%20Tech%2C%20أريد%20حجز%20ترقية%20SSD" class="btn">احجز الآن</a>
+                </div>
+            </div>
+            <div class="repair-preview" data-aos="zoom-in" data-aos-delay="800">
+                <img src="https://www.junyi.dev/posts/replace-keyboard/beforeafter.png" alt="كيبورد">
+                <div class="repair-info">
+                    <p>كيبورد مكسور → تم الاستبدال</p>
+                    <a href="https://wa.me/201066539480?text=مرحبا%20Glitch%20Tech%2C%20أريد%20حجز%20استبدال%20كيبورد" class="btn">احجز الآن</a>
+                </div>
+            </div>
+            <div class="repair-preview" data-aos="zoom-in" data-aos-delay="1000">
+                <img src="https://strapi.oeveo.com/uploads/banner_dirty_cpu_air_cleaner_51a98a0432.png" alt="تنظيف غبار">
+                <div class="repair-info">
+                    <p>غبار داخلي → تم التنظيف الكامل</p>
+                    <a href="https://wa.me/201066539480?text=مرحبا%20Glitch%20Tech%2C%20أريد%20حجز%20تنظيف%20غبار" class="btn">احجز الآن</a>
+                </div>
+            </div>
+        </div>
+        <div class="view-more" data-aos="fade-up">
+            <a href="gallery.html">شاهد المزيد من الإصلاحات</a>
+        </div>
+    </section>
+
+    <a href="https://wa.me/201066539480?text=مرحبا%20Glitch%20Tech%2C%20أريد%20استفسار..." class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <button id="backToTop" title="العودة للأعلى"><i class="fas fa-arrow-up"></i></button>
+
+    <footer>
+        <p>&copy; 2025 Glitch Tech - برج العرب الجديدة</p>
+    </footer>
+
+    <!-- Tour Elements -->
+    <div class="tour-overlay" id="tourOverlay"></div>
+    <div id="tourBox" class="tour-box" style="display:none;"></div>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: false });
+
+        // إخفاء الإشعار لو مسجل دخول
+        const userRole = localStorage.getItem('userRole');
+        const userName = localStorage.getItem('userName');
+
+        if (userRole && userRole !== 'guest') {
+            document.getElementById('loginNotice').style.display = 'none';
+            
+            // تحديث زر تسجيل الدخول ليظهر اسم المستخدم
+            const loginBtn = document.querySelector('.login-btn');
+            if (loginBtn) {
+                loginBtn.textContent = userName;
+                loginBtn.setAttribute('href', 'dashboard.html');
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scrollIndicator').style.width = scrolled + '%';
+        });
+
+        let lastScrollTop = 0;
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > lastScrollTop) {
+                header.style.top = '-150px';
+            } else {
+                header.style.top = '0';
+            }
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        });
+
+        // Back to Top Logic
+        const backToTopBtn = document.getElementById("backToTop");
+        window.addEventListener('scroll', () => {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopBtn.style.display = "flex";
+            } else { backToTopBtn.style.display = "none"; }
+        });
+        backToTopBtn.addEventListener('click', () => { window.scrollTo({top: 0, behavior: 'smooth'}); });
+
+        document.querySelectorAll('a[href$=".html"]').forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                document.body.classList.add('hidden');
+                setTimeout(() => window.location = link.href, 600);
+            });
+        });
+
+        // --- Tour Logic ---
+        if (localStorage.getItem('showWelcomeTour') === 'true' && !localStorage.getItem('tourSkipped')) {
+            localStorage.removeItem('showWelcomeTour'); // Run once
+            startTour();
+        }
+
+        function startTour() {
+            const steps = [
+                { el: 'header', title: 'القائمة الرئيسية', text: 'من هنا يمكنك التنقل بين الخدمات، المعرض، والتواصل معنا.' },
+                { el: '.login-btn', title: 'حسابك الشخصي', text: 'اضغط هنا للدخول إلى لوحة التحكم ومشاهدة تقارير الصيانة.' },
+                { el: '.features', title: 'خدماتنا', text: 'تعرف على مميزات الصيانة لدينا والضمان.' }
+            ];
+
+            let stepIndex = 0;
+            const overlay = document.getElementById('tourOverlay');
+            const box = document.getElementById('tourBox');
+
+            function showStep() {
+                if (stepIndex >= steps.length) {
+                    overlay.style.display = 'none';
+                    box.style.display = 'none';
+                    return;
+                }
+                
+                const step = steps[stepIndex];
+                const target = document.querySelector(step.el);
+                if(!target) { stepIndex++; showStep(); return; } // Skip if element hidden
+
+                const rect = target.getBoundingClientRect();
+                
+                // تحديث المحتوى أولاً لحساب الارتفاع بدقة
+                box.innerHTML = `<h4>${step.title}</h4><p>${step.text}</p>
+                <div style="display:flex; justify-content:space-between;">
+                    <button onclick="skipTour()" style="background:#777;">تخطي</button>
+                    <button onclick="nextStep()">التالي</button>
+                </div>`;
+
+                overlay.style.display = 'block';
+                box.style.display = 'block';
+                
+                // محاولة وضع الرسالة فوق العنصر (في الأعلى)
+                let topPos = rect.top + window.scrollY - box.offsetHeight - 15;
+                // إذا لم يكن هناك مساحة كافية بالأعلى (مثل الهيدر)، نضعها بالأسفل
+                if (topPos < window.scrollY + 100) topPos = rect.bottom + window.scrollY + 15;
+                
+                box.style.top = topPos + 'px';
+                box.style.left = (rect.left + (rect.width/2) - 150) + 'px';
+            }
+            
+            window.nextStep = function() { stepIndex++; showStep(); };
+            window.skipTour = function() { 
+                localStorage.setItem('tourSkipped', 'true'); // حفظ حالة التخطي في المتصفح
+                overlay.style.display = 'none'; 
+                box.style.display = 'none'; 
+            };
+            showStep();
+        }
+    </script>
+</body>
+</html>
